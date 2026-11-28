@@ -208,6 +208,12 @@ call plug#begin()
 "@endif
     Plug 'haishanh/night-owl.vim'
 
+    " you can select the version with the corresponding tag
+    Plug 'nonetallt/vim-neon-dark', { 'tag': '2.1.0' }
+    Plug 'tomasiser/vim-code-dark'
+
+"@    Plug 'StanAngeloff/php.vim'
+
 if s:_vim_lightline
     Plug 'itchyny/lightline.vim'
 endif " s:_vim_lightline

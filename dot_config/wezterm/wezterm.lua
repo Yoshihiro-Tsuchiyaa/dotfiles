@@ -5,6 +5,8 @@
 local wezterm = require 'wezterm'
 local act = wezterm.action
 local theme = 'NightOwl'
+-- local theme = 'Neon'
+-- local theme = 'VsCode'
 local themes = {
    Dracura = {
       wezterm   = "Dracula+",
@@ -24,7 +26,17 @@ local themes = {
    NightOwl = {
       wezterm   = "Night Owl (Gogh)",
       vim       = "night-owl",
-      lightline = "nightowl",
+      lightline = "powerline", -- "nightowl",
+   },
+   VsCode = {
+      wezterm   = "Vs Code Dark+ (Gogh)",
+      vim       = "codedark",
+      lightline = "powerline",
+   },
+   Neon = {
+      wezterm   = "Neon",
+      vim       = "neon-dark",         -- https://github.com/nonetallt/vim-neon-dark
+      lightline = "powerline",
    },
 }
 

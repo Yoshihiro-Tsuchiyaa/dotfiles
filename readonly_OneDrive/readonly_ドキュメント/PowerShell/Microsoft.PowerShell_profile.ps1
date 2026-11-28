@@ -79,26 +79,10 @@ function Set-ColorTheme {
     )
 
     $themes = @{
-        Dracula = @{
-            wezterm   = 'Dracula+'
-            vim       = 'dracula'
-            lightline = 'dracula'
-        }
-        Iceberg = @{
-            wezterm   = 'iceberg-dark'
-            vim       = 'iceberg'
-            lightline = 'iceberg'
-        }
-        'Tokyo Night' = @{
-            wezterm   = 'tokyonight_night'
-            vim       = 'tokyonight'
-            lightline = 'tokyonight'
-        }
-        'Night Owl' = @{
-            wezterm   = 'Night Owl'
-            vim       = 'night-owl'
-            lightline = 'nightowl'
-        }
+        Dracula       = @{ wezterm = 'Dracula+';         vim = 'dracula';    lightline = 'dracula' }
+        Iceberg       = @{ wezterm = 'iceberg-dark';     vim = 'iceberg';    lightline = 'iceberg' }
+        'Tokyo Night' = @{ wezterm = 'tokyonight_night'; vim = 'tokyonight'; lightline = 'tokyonight' }
+        'Night Owl'   = @{ wezterm = 'Night Owl';        vim = 'night-owl';  lightline = 'nightowl' }
     }
 
     $selected = $themes[$Theme]
@@ -131,6 +115,13 @@ if ($env:TERMINAL_EMULATOR -eq 'WezTerm') {
     LogSuccess "[WT] VIM_COLORSCHEME=$env:VIM_COLORSCHEME"
     LogSuccess "[WT] LIGHTLINE_COLORSCHEME=$env:LIGHTLINE_COLORSCHEME"
 } else {
+    LogWarn "Unknown Terminal Emulator detected"
+    $env:WT_THEME              = $themes['Dracula'].wezterm
+    $env:VIM_COLORSCHEME       = $themes['Dracula'].vim
+    $env:LIGHTLINE_COLORSCHEME = $themes['Dracula'].lightline
+    LogSuccess "[WezTerm] WT_THEME=$env:WT_THEME"
+    LogSuccess "[WezTerm] VIM_COLORSCHEME=$env:VIM_COLORSCHEME"
+    LogSuccess "[WezTerm] LIGHTLINE_COLORSCHEME=$env:LIGHTLINE_COLORSCHEME"
 }
 
 # ==================================================
@@ -193,7 +184,7 @@ if (Test-Path $venv) {
     LogSuccess "venv setup file found: $venv"
     . $venv
     LogSuccess "where.exe python"
-    where.exe python
+    where.exe python | % { LogSuccess "$_ --version $(& $_ --version 2>&1)" }
 } else {
     LogWarn "venv setup file not found: $venv"
 }

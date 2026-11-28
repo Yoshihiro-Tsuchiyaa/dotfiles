@@ -1,0 +1,19 @@
+# Windows
+{{ if eq .chezmoi.os "windows" }}
+dot_bashrc
+{{ end }}
+
+# Linux
+{{ if eq .chezmoi.os "linux" }}
+# Windows専用
+AppData/**
+OneDrive/**
+macros.doskey
+# Clink
+
+.local/bin/*.ps1
+.local/bin/*.bat
+
+{{ end }}
+
+

@@ -2,42 +2,56 @@
 --  Vim: set expandtab tabstop=3 shiftwidth=3 softtabstop=-1:
 --
 -- Pull in the wezterm API
-local wezterm = require 'wezterm'
+local wezterm = require("wezterm")
 local act = wezterm.action
-local theme = 'NightOwl'
--- local theme = 'Neon'
+local theme = "NightOwl"
+--local theme = 'Neon'
 -- local theme = 'VsCode'
 local themes = {
-   Dracura = {
-      wezterm   = "Dracula+",
-      vim       = "dracula",
-      lightline = "dracura",
-   },
-   Iceberg = {
-      wezterm   = "iceberg-dark",
-      vim       = "iceberg",
-      lightline = "iceberg",
-   },
-   TokyoNight = {
-      wezterm   = "tokyonight_night",
-      vim       = "tokyonight",
-      lightline = "tokyonight",
-   },
-   NightOwl = {
-      wezterm   = "Night Owl (Gogh)",
-      vim       = "night-owl",
-      lightline = "powerline", -- "nightowl",
-   },
-   VsCode = {
-      wezterm   = "Vs Code Dark+ (Gogh)",
-      vim       = "codedark",
-      lightline = "powerline",
-   },
-   Neon = {
-      wezterm   = "Neon",
-      vim       = "neon-dark",         -- https://github.com/nonetallt/vim-neon-dark
-      lightline = "powerline",
-   },
+-- stylua: ignore start
+	Dracura = {
+		wezterm   = "Dracula+",
+		vim       = "dracula",
+		lightline = "dracura",
+		NeoVim    = "dracula",
+		lualine   = "dracura",
+	},
+	Iceberg = {
+		wezterm   = "iceberg-dark",
+		vim       = "iceberg",
+		lightline = "iceberg",
+		NeoVim    = "iceberg",
+		lualine   = "iceberg",
+	},
+	TokyoNight = {
+		wezterm   = "tokyonight_night",
+		vim       = "tokyonight",
+		lightline = "tokyonight",
+		NeoVim    = "tokyonight",
+		lualine   = "tokyonight",
+	},
+	NightOwl = {
+		wezterm   = "Night Owl (Gogh)",
+		vim       = "night-owl",
+		lightline = "powerline", -- "nightowl",
+		NeoVim    = "night-owl",
+		lualine   = "night-owl",
+	},
+	VsCode = {
+		wezterm   = "Vs Code Dark+ (Gogh)",
+		vim       = "codedark",
+		lightline = "powerline",
+		NeoVim    = "codedark",
+		lualine   = "codedark",
+	},
+	Neon = {
+		wezterm   = "Neon",
+		vim       = "neon-dark", -- https://github.com/nonetallt/vim-neon-dark
+		lightline = "powerline",
+		NeoVim    = "neon",
+		lualine   = "neon",
+	},
+	-- stylua: ignore end
 }
 
 local selected = themes[theme]
@@ -47,20 +61,22 @@ local config = wezterm.config_builder()
 
 -- This is where you actually apply your config choices.
 if wezterm.target_triple:find("windows") then
-    config.default_prog = { 'pwsh.exe', '-noLogo' }
+	config.default_prog = { "pwsh.exe", "-noLogo" }
 else
-    config.default_prog = { "bash" }
+	config.default_prog = { "bash" }
 end
 config.default_cwd = "~"
 
 config.automatically_reload_config = true
 
 config.set_environment_variables = {
-    TERMINAL_EMULATOR     = 'WezTerm',
-    WT_SHELL              = 'pwsh',
-    WT_THEME              = selected.wezterm,
-    VIM_COLORSCHEME       = selected.vim,
-    LIGHTLINE_COLORSCHEME = selected.lightline,
+	TERMINAL_EMULATOR = "WezTerm",
+	WT_SHELL = "pwsh",
+	WT_THEME = selected.wezterm,
+	VIM_COLORSCHEME = selected.vim,
+	LIGHTLINE_COLORSCHEME = selected.lightline,
+	NEOVIM_COLORSCHEME = selected.NeoVim,
+	LUALINE_COLORSCHEME = selected.lualine,
 }
 
 config.use_ime = true
@@ -70,7 +86,7 @@ config.initial_cols = 120
 config.initial_rows = 60
 
 -- or, changing the font size and color scheme.
-config.font = wezterm.font('PlemolJP Console NF', { weight = 'Regular' })
+config.font = wezterm.font("PlemolJP Console NF", { weight = "Regular" })
 config.font_size = 14.0
 -- config.color_scheme = 'AdventureTime'
 config.color_scheme = selected.wezterm
@@ -95,27 +111,27 @@ config.adjust_window_size_when_changing_font_size = false
 -- キーバインド
 --------------------------------------------------------------------
 config.keys = {
-    ------------------------------------------------------------
-    -- Ctrl+Shift+c / Ctrl+Shift+v
-    -- (標準的なターミナル流儀)
-    ------------------------------------------------------------
-    {
-      key = "c",
-      mods = "CTRL|SHIFT",
-      action = act.CopyTo("Clipboard"),
-    },
+	------------------------------------------------------------
+	-- Ctrl+Shift+c / Ctrl+Shift+v
+	-- (標準的なターミナル流儀)
+	------------------------------------------------------------
+	{
+		key = "c",
+		mods = "CTRL|SHIFT",
+		action = act.CopyTo("Clipboard"),
+	},
 
-    {
-      key = "v",
-      mods = "CTRL|SHIFT",
-      action = act.PasteFrom("Clipboard"),
-    },
+	{
+		key = "v",
+		mods = "CTRL|SHIFT",
+		action = act.PasteFrom("Clipboard"),
+	},
 
-    ------------------------------------------------------------
-    -- Ctrl+C / Ctrl+V
-    -- GUIアプリ風に使いたい場合
-    ------------------------------------------------------------
---[[
+	------------------------------------------------------------
+	-- Ctrl+C / Ctrl+V
+	-- GUIアプリ風に使いたい場合
+	------------------------------------------------------------
+	--[[
     {
       key = "c",
       mods = "CTRL",
@@ -128,99 +144,99 @@ config.keys = {
       action = act.PasteFrom("Clipboard"),
     },
 ]]
-    ------------------------------------------------------------
-    -- Ctrl+Shift+T
-    -- 新規タブ
-    ------------------------------------------------------------
-    {
-      key = "T",
-      mods = "CTRL|SHIFT",
-      action = act.SpawnTab("CurrentPaneDomain"),
-    },
+	------------------------------------------------------------
+	-- Ctrl+Shift+T
+	-- 新規タブ
+	------------------------------------------------------------
+	{
+		key = "T",
+		mods = "CTRL|SHIFT",
+		action = act.SpawnTab("CurrentPaneDomain"),
+	},
 
-    ------------------------------------------------------------
-    -- Ctrl+Tab
-    ------------------------------------------------------------
-    {
-      key = "Tab",
-      mods = "CTRL",
-      action = act.ActivateTabRelative(1),
-    },
+	------------------------------------------------------------
+	-- Ctrl+Tab
+	------------------------------------------------------------
+	{
+		key = "Tab",
+		mods = "CTRL",
+		action = act.ActivateTabRelative(1),
+	},
 
-    ------------------------------------------------------------
-    -- Ctrl+Shift+Tab
-    ------------------------------------------------------------
-    {
-      key = "Tab",
-      mods = "CTRL|SHIFT",
-      action = act.ActivateTabRelative(-1),
-    },
+	------------------------------------------------------------
+	-- Ctrl+Shift+Tab
+	------------------------------------------------------------
+	{
+		key = "Tab",
+		mods = "CTRL|SHIFT",
+		action = act.ActivateTabRelative(-1),
+	},
 
-    ------------------------------------------------------------
-    -- Ctrl+=
-    -- フォント拡大
-    ------------------------------------------------------------
-    {
-      key = "=",
-      mods = "CTRL",
-      action = act.IncreaseFontSize,
-    },
+	------------------------------------------------------------
+	-- Ctrl+=
+	-- フォント拡大
+	------------------------------------------------------------
+	{
+		key = "=",
+		mods = "CTRL",
+		action = act.IncreaseFontSize,
+	},
 
-    ------------------------------------------------------------
-    -- Ctrl+-
-    -- フォント縮小
-    ------------------------------------------------------------
-    {
-      key = "-",
-      mods = "CTRL",
-      action = act.DecreaseFontSize,
-    },
+	------------------------------------------------------------
+	-- Ctrl+-
+	-- フォント縮小
+	------------------------------------------------------------
+	{
+		key = "-",
+		mods = "CTRL",
+		action = act.DecreaseFontSize,
+	},
 
-    ------------------------------------------------------------
-    -- Ctrl+0
-    -- フォントリセット
-    ------------------------------------------------------------
-    {
-      key = "0",
-      mods = "CTRL",
-      action = act.ResetFontSize,
-    },
+	------------------------------------------------------------
+	-- Ctrl+0
+	-- フォントリセット
+	------------------------------------------------------------
+	{
+		key = "0",
+		mods = "CTRL",
+		action = act.ResetFontSize,
+	},
 }
 
 --------------------------------------------------------------------
 -- マウス設定
 --------------------------------------------------------------------
 config.mouse_bindings = {
-    ------------------------------------------------------------
-    -- 左ドラッグ選択後に右クリックでコピー
-    ------------------------------------------------------------
-    {
-      event = { Up = { streak = 1, button = "Right" } },
-      mods = "NONE",
-      action = act.CopyTo("Clipboard"),
-    },
-  -- マウスで選択時にクリップボードへ自動コピーする
-  -- 選択したら自動コピー
-  {
-    event = { Up = { streak = 1, button = 'Left' } },
-    mods = 'NONE',
-    action = act.CompleteSelection('ClipboardAndPrimarySelection'),
-  },
+	------------------------------------------------------------
+	-- 左ドラッグ選択後に右クリックでコピー
+	------------------------------------------------------------
+	{
+		event = { Up = { streak = 1, button = "Right" } },
+		mods = "NONE",
+		action = act.CopyTo("Clipboard"),
+	},
+	-- マウスで選択時にクリップボードへ自動コピーする
+	-- 選択したら自動コピー
+	{
+		event = { Up = { streak = 1, button = "Left" } },
+		mods = "NONE",
+		action = act.CompleteSelection("ClipboardAndPrimarySelection"),
+	},
 
-    ------------------------------------------------------------
-    -- 中クリックでペースト
-    ------------------------------------------------------------
-    {
-      event = { Down = { streak = 1, button = "Middle" } },
-      mods = "NONE",
-      action = act.PasteFrom("Clipboard"),
-    },
-  -- 右クリックで貼付け
-  {
-    event = { Down = { streak = 1, button = 'Right' } },
-    mods = 'NONE',
-    action = act.PasteFrom('Clipboard'),
-  },
+	------------------------------------------------------------
+	-- 中クリックでペースト
+	------------------------------------------------------------
+	{
+		event = { Down = { streak = 1, button = "Middle" } },
+		mods = "NONE",
+		action = act.PasteFrom("Clipboard"),
+	},
+	-- 右クリックで貼付け
+	{
+		event = { Down = { streak = 1, button = "Right" } },
+		mods = "NONE",
+		action = act.PasteFrom("Clipboard"),
+	},
 }
 --[[
 config.mouse_bindings = {

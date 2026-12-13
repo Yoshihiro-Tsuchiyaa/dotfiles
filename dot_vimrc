@@ -122,19 +122,16 @@ autocmd FileType lua setlocal tabstop=3 softtabstop=3 shiftwidth=3 textwidth=79 
 
 "----------------------------------------
 " cmd / bat / vbs / doskey は Shift-JIS + CRLF で扱う
-" ps1 はUTF-8 ＋CRLF
+" ps1 は UTF-8 + CRLF
 augroup MyLocalSetting
   autocmd!
-  autocmd BufRead,BufNewFile *.cmd,*.bat,*.vbs setlocal fenc=cp932 ff=dos
-  autocmd BufRead,BufNewFile *.ps1             setlocal fenc=utf-8 ff=dos
-  autocmd BufWritePre *.cmd,*.bat,*.vbs        setlocal fenc=cp932 ff=dos
-  autocmd BufWritePre *.ps1                    setlocal fenc=utf-8 ff=dos
+  autocmd BufRead,BufNewFile *.cmd,*.bat,*.vbs,*.doskey setlocal fenc=cp932 ff=dos
+  autocmd BufRead,BufNewFile *.ps1                      setlocal fenc=utf-8 ff=dos
+  autocmd BufWritePre *.cmd,*.bat,*.vbs,*.doskey        setlocal fenc=cp932 ff=dos
+  autocmd BufWritePre *.ps1                             setlocal fenc=utf-8 ff=dos
   autocmd BufNewFile,BufRead *.js, *.html, *.css setlocal expandtab tabstop=2 shiftwidth=2 softtabstop=0
   autocmd FileType make setlocal noexpandtab tabstop=4 shiftwidth=4 softtabstop=4
 augroup END
-
-au BufNewFile,BufRead *.js, *.html, *.css setlocal expandtab tabstop=2 shiftwidth=2 softtabstop=0
-au BufNewFile,BufRead *.js, *.html, *.css setlocal expandtab tabstop=2 shiftwidth=2 softtabstop=0
 
 "----------------------------------------
 " auto reload .vimrc

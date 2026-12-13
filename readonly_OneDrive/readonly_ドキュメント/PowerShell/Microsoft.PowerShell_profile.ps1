@@ -1,4 +1,4 @@
-﻿#
+#
 <#
 # コンソールの文字コードを強制的にUTF-8（65001）に固定
 [Console]::InputEncoding = [System.Text.Encoding]::UTF8
@@ -58,7 +58,6 @@ LogTime "タイムスタンプ付きログ"
 LogTime "処理開始"
 # Die は exit code 1 でプロセス終了
 # Die "致命的エラー"
-
 # Die は exit code 2 でプロセス終了
 # Die "カスタムエラー" 2
 #>
@@ -75,14 +74,53 @@ Import-Module lsd-aliases -DisableNameChecking
 #
 function Set-ColorTheme {
     param(
-        [string]$Theme = 'Tokyo Night'
+        [string]$Theme = 'Night Owl'
     )
 
     $themes = @{
-        Dracula       = @{ wezterm = 'Dracula+';         vim = 'dracula';    lightline = 'dracula' }
-        Iceberg       = @{ wezterm = 'iceberg-dark';     vim = 'iceberg';    lightline = 'iceberg' }
-        'Tokyo Night' = @{ wezterm = 'tokyonight_night'; vim = 'tokyonight'; lightline = 'tokyonight' }
-        'Night Owl'   = @{ wezterm = 'Night Owl';        vim = 'night-owl';  lightline = 'nightowl' }
+        Dracula       = @{
+            wezterm   = 'Dracula+';
+            vim       = 'dracula';
+            lightline = 'dracula';
+            NeoVim    = 'dracula';
+            lualine   = 'dracula'
+        }
+        Iceberg       = @{
+            wezterm   = 'iceberg-dark';
+            vim       = 'iceberg';
+            lightline = 'iceberg';
+            NeoVim    = 'iceberg';
+            lualine   = 'iceberg'
+        }
+        TokyoNight    = @{
+            wezterm   = 'tokyonight_night';
+            vim       = 'tokyonight';
+            lightline = 'tokyonight';
+            NeoVim    = 'tokyonight';
+            lualine   = 'tokyonight'
+        }
+        "Night Owl"   = @{
+            wezterm   = 'Night Owl';
+            vim       = 'night-owl';
+            lightline = 'nightowl';
+            NeoVim    = 'night-owl';
+            lualine   = 'night-owl'
+        }
+        VSCode        = @{
+            wezterm   = 'Vs Code Dark+ (Gogh)';
+            vim       = 'codedark';
+            lightline = 'powerline';
+            NeoVim    = 'codedark';
+            lualine   = 'codedark'
+        }
+        Neon          = @{
+            wezterm   = 'Neon';
+            vim       = 'neon-dark';
+            lightline = 'powerline';
+            NeoVim    = 'neon';
+            lualine   = 'neon'
+        }
+
     }
 
     $selected = $themes[$Theme]
@@ -90,13 +128,17 @@ function Set-ColorTheme {
     $env:WT_THEME              = $selected.wezterm
     $env:VIM_COLORSCHEME       = $selected.vim
     $env:LIGHTLINE_COLORSCHEME = $selected.lightline
+    $env:NEOVIM_COLORSCHEME    = $selected.NeoVim
+    $env:LUALINE_COLORSCHEME   = $selected.lualine
 }
 
 if ($env:TERMINAL_EMULATOR -eq 'WezTerm') {
-    LogSuccess '[WezTerm] WezTerm deteced'
+    LogSuccess "[WezTerm] WezTerm $(wezterm --version) deteced"
     LogSuccess "[WezTerm] WT_THEME=$env:WT_THEME"
     LogSuccess "[WezTerm] VIM_COLORSCHEME=$env:VIM_COLORSCHEME"
     LogSuccess "[WezTerm] LIGHTLINE_COLORSCHEME=$env:LIGHTLINE_COLORSCHEME"
+    LogSuccess "[WezTerm] NEOVIM_COLORSCHEME=$env:NEOVIM_COLORSCHEME"
+    LogSuccess "[WezTerm] LUALINE_COLORSCHEME=$env:LUALINE_COLORSCHEME"
 } elseif ($env:WT_SESSION) {
     # Windows Terminal settings.json 読み取り
     $settingsPath = "$env:LOCALAPPDATA\Packages\Microsoft.WindowsTerminal_8wekyb3d8bbwe\LocalState\settings.json"
@@ -114,14 +156,19 @@ if ($env:TERMINAL_EMULATOR -eq 'WezTerm') {
     LogSuccess "[WT] WT_THEME=$theme"
     LogSuccess "[WT] VIM_COLORSCHEME=$env:VIM_COLORSCHEME"
     LogSuccess "[WT] LIGHTLINE_COLORSCHEME=$env:LIGHTLINE_COLORSCHEME"
+    LogSuccess "[WT] NEOVIM_COLORSCHEME=$env:NEOVIM_COLORSCHEME"
+    LogSuccess "[WT] LUALINE_COLORSCHEME=$env:LUALINE_COLORSCHEME"
 } else {
     LogWarn "Unknown Terminal Emulator detected"
     $env:WT_THEME              = $themes['Dracula'].wezterm
     $env:VIM_COLORSCHEME       = $themes['Dracula'].vim
     $env:LIGHTLINE_COLORSCHEME = $themes['Dracula'].lightline
+    $env:NEOVIM_COLORSCHEME    = $themes['Dracula'].NeoVim
     LogSuccess "[WezTerm] WT_THEME=$env:WT_THEME"
     LogSuccess "[WezTerm] VIM_COLORSCHEME=$env:VIM_COLORSCHEME"
     LogSuccess "[WezTerm] LIGHTLINE_COLORSCHEME=$env:LIGHTLINE_COLORSCHEME"
+    LogSuccess "[WezTerm] NEOVIM_COLORSCHEME=$env:NEOVIM_COLORSCHEME"
+    LogSuccess "[WezTerm] LUALINE_COLORSCHEME=$env:LUALINE_COLORSCHEME"
 }
 
 # ==================================================
